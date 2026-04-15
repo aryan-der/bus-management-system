@@ -1,21 +1,33 @@
-import { Button } from "@/components/ui/button"
+import { Routes, Route, Navigate } from "react-router-dom"
 
-export function App() {
+// Layouts
+import AdminRoute from "./routes/admin/route"
+
+// Route constants
+import {
+  authRoute,
+  adminRoute,
+  adminChildRoute,
+} from "./const/route"
+import Dashboard from "./app/admin/dashboard/Dashboard"
+import Employee from "./app/admin/employee/Employee"
+
+export default function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <Routes>
+
+      {/* ================= ADMIN ================= */}
+      <Route path={adminRoute.base} element={<AdminRoute />}>
+        {/* default redirect */}
+        <Route index element={<Navigate to={adminChildRoute.dashboard} />} />
+
+        <Route path={adminChildRoute.dashboard} element={<Dashboard />} />
+
+        <Route path={adminChildRoute.employee} element={<Employee />} />
+      </Route>
+
+      {/* ================= DEFAULT ================= */}
+      <Route path="*" element={<Navigate to={authRoute.login} />} />
+    </Routes>
   )
 }
-
-export default App
