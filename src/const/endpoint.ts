@@ -1,6 +1,8 @@
 export const authEndpoint = {
-    login : '/Login',
-    refreshToken: '/Login/RefreshToken',
-    logout: '/Login/Logout',
-    forgotPassword: '/Login/ForgotPassword',
+    signup: '/auth/signup',
+    login : '/auth/login',
+    refreshToken: '/auth/refresh-token',
+    logout: '/auth/logout',
+    forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/reset-password',
 }
