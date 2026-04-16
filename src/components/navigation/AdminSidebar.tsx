@@ -2,12 +2,10 @@
 
 import * as React from "react"
 import { NavMain } from "@/components/nav-main"
-import { NavUser } from "@/components/nav-user"
 import { TeamSwitcher } from "@/components/team-switcher"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
@@ -52,9 +50,6 @@ export function AdminSidebar({
       <SidebarContent>
         <NavMain items={adminData.navMain} />
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={adminData.user} />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )

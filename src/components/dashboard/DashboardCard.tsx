@@ -37,7 +37,7 @@ const CardData: CardPropsType[] = [
 ]
 
 // 🔹 Reusable Card Component
-export function Card({ data }: any) {
+export function Card({ data }: { data: CardPropsType }) {
   return (
     <div className="flex cursor-pointer items-center gap-5 rounded-2xl border bg-background p-5 text-card-foreground shadow-sm transition-all hover:shadow-md">
       {/* Icon Box */}
